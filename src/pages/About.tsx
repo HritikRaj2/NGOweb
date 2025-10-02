@@ -1,24 +1,24 @@
 import Layout from '@/components/layout/Layout';
-import { Users, Target, Heart, Award } from 'lucide-react';
+import { Award, Heart, Target, Users } from 'lucide-react';
 
 const About = () => {
   const teamMembers = [
     {
-      name: 'Dr. Priya Sharma',
+      name: 'Mr. Manish Arora',
       position: 'Founder & CEO',
-      image: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=400&h=400&fit=crop&crop=face',
-      description: 'Mental health advocate with 15+ years of experience in community development.'
+      image: '/lovable-uploads/WhatsApp Image 2025-10-02 at 14.36.46_97fd5671.jpg',
+      description: 'Mental health coach.'
     },
     {
-      name: 'Rajesh Kumar',
+      name: 'Mrs. Poonam',
       position: 'Program Director',
-      image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop&crop=face',
+      image: '/lovable-uploads/WhatsApp Image 2025-10-02 at 14.44.10_a4b7828a.jpg',
       description: 'Expert in capacity building and educational program development.'
     },
     {
-      name: 'Anita Singh',
+      name: '',
       position: 'Mental Health Coordinator',
-      image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop&crop=face',
+      image: '',
       description: 'Licensed counselor specializing in stress management and emotional wellness.'
     }
   ];
@@ -68,27 +68,39 @@ const About = () => {
             <div>
               <h2 className="text-3xl font-bold text-ngo-navy mb-6">Our Story</h2>
               <div className="space-y-4 text-ngo-text leading-relaxed">
-                <p>
-                  RUHIVE Social Welfare Foundation was established in 2020 with a vision to address 
-                  the growing mental health challenges faced by students and working professionals. 
-                  Our journey began when our founder, Dr. Priya Sharma, recognized the urgent need 
-                  for comprehensive mental health support in educational institutions and workplaces.
-                </p>
-                <p>
-                  What started as small community workshops has now grown into a comprehensive 
-                  organization serving thousands of individuals across multiple states. We have 
-                  expanded our focus to include capacity building, environmental awareness, and 
-                  community development programs.
-                </p>
-                <p>
-                  Today, RUHIVE stands as a beacon of hope, providing evidence-based mental health 
-                  support, practical skill development, and sustainable solutions to community challenges.
-                </p>
+              <p>
+    At <strong>Ruhive Social Welfare Foundation</strong>, we believe true progress comes when both humanity and nature thrive together. 
+    Founded with a vision to nurture minds and build a sustainable future, our journey began in <strong>Bijnor</strong>, 
+    where we first introduced programs on <em>mental health awareness</em> and <em>stress management skills</em>.
+  </p>
+
+  <p>
+    In today’s fast-paced world, stress, anxiety, and mental health challenges are a reality for many. 
+    That’s why we launched our initiative <strong>“Nurturing Your Mind: Mental Health Awareness & Stress Management.”</strong> 
+    Through <em>practical workshops, awareness campaigns, and open dialogue sessions</em>, 
+    we work to break the silence around mental health, reduce stigma, and provide individuals with simple yet powerful tools to live calmer, healthier lives.
+  </p>
+
+  <p>
+    But our mission does not stop there. We recognize the urgent environmental challenges facing our planet—climate change, pollution, and resource depletion. 
+    With this in mind, Ruhive has expanded its efforts to promote <strong>environmental conservation, reforestation, pollution abatement, and sustainable resource management</strong>. 
+    Alongside awareness programs, we actively support the development of <em>green technologies, renewable energy solutions, and innovation hubs</em> 
+    that can shape a healthier, more resilient future.
+  </p>
+
+  <p>
+    Today, Ruhive Social Welfare Foundation stands as a movement of <strong>hope, awareness, and action</strong>—empowering individuals to care for their minds, their communities, and the environment. 
+    We envision a world where <em>mental well-being is valued as much as physical health, and where technological progress serves as a powerful tool for environmental stewardship.</em>
+  </p>
+
+  <p>
+    Join us in building this sustainable tomorrow—one where future generations inherit not just a planet to survive on, but a world to truly thrive in.
+  </p>
               </div>
             </div>
             <div className="relative">
               <img 
-                src="/lovable-uploads/9bf9b542-56ba-4a83-bb2f-312078090b7b.png" 
+                src="/lovable-uploads/WhatsApp Image 2025-10-02 at 14.34.12_e84001bc.jpg" 
                 alt="About RUHIVE" 
                 className="rounded-lg shadow-lg"
               />
@@ -159,21 +171,21 @@ const About = () => {
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-            <div className="bg-white bg-opacity-10 p-6 rounded-lg">
+            {/* <div className="bg-white bg-opacity-10 p-6 rounded-lg">
               <h3 className="text-xl font-bold mb-3">80G Registration</h3>
               <p className="text-gray-300">80G/2023/NGO/12345</p>
               <p className="text-sm text-gray-400 mt-2">Tax exemption certificate valid</p>
+            </div> */}
+            <div className="bg-white bg-opacity-10 p-6 rounded-lg md:col-start-2">
+              <h3 className="text-xl font-bold mb-3">Registration No.</h3>
+              <p className="text-gray-300">BIJ/00411/25-26</p>
+              <p className="text-sm text-gray-400 mt-2">NGO Registration Number</p>
             </div>
-            <div className="bg-white bg-opacity-10 p-6 rounded-lg">
-              <h3 className="text-xl font-bold mb-3">FCRA Registration</h3>
-              <p className="text-gray-300">FCR-2023-001234</p>
-              <p className="text-sm text-gray-400 mt-2">Foreign contribution regulation approval</p>
-            </div>
-            <div className="bg-white bg-opacity-10 p-6 rounded-lg">
+            {/* <div className="bg-white bg-opacity-10 p-6 rounded-lg">
               <h3 className="text-xl font-bold mb-3">PAN Number</h3>
               <p className="text-gray-300">ABCDE1234F</p>
               <p className="text-sm text-gray-400 mt-2">Permanent account number</p>
-            </div>
+            </div> */}
           </div>
         </div>
       </section>

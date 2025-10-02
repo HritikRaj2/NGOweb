@@ -1,4 +1,5 @@
 import Layout from "@/components/layout/Layout";
+import { useEffect, useState } from "react";
 
 const galleryImages = [
   {
@@ -54,6 +55,29 @@ const galleryImages = [
 ];
 
 const Gallery = () => {
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
+  const closeLightbox = () => setLightboxIndex(null);
+  const showNext = () => {
+    if (lightboxIndex === null) return;
+    setLightboxIndex((lightboxIndex + 1) % galleryImages.length);
+  };
+  const showPrev = () => {
+    if (lightboxIndex === null) return;
+    setLightboxIndex((lightboxIndex - 1 + galleryImages.length) % galleryImages.length);
+  };
+
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') showNext();
+      if (e.key === 'ArrowLeft') showPrev();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightboxIndex]);
+
   return (
     <Layout>
       <div className="min-h-screen bg-background">
@@ -67,6 +91,16 @@ const Gallery = () => {
               A visual journey through our impactful programs, community outreach initiatives, 
               and the positive changes we're creating together.
             </p>
+            <div className="mt-6 flex justify-center">
+              <a
+                href="https://www.facebook.com/share/172gAJq8pX/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block bg-white text-primary font-semibold px-6 py-3 rounded-lg hover:bg-white/90 transition-colors"
+              >
+                View Full Album on Facebook
+              </a>
+            </div>
           </div>
         </div>
 
@@ -78,14 +112,19 @@ const Gallery = () => {
                 key={index} 
                 className="group relative overflow-hidden rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 bg-white"
               >
-                <div className="aspect-square overflow-hidden">
+                <button
+                  type="button"
+                  onClick={() => setLightboxIndex(index)}
+                  className="aspect-square overflow-hidden block w-full text-left"
+                  aria-label={`Open ${image.title}`}
+                >
                   <img
                     src={image.src}
                     alt={image.alt}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     loading="lazy"
                   />
-                </div>
+                </button>
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   <div className="absolute bottom-0 left-0 right-0 p-6">
                     <h3 className="text-white font-semibold text-lg mb-2">
@@ -113,14 +152,71 @@ const Gallery = () => {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <button className="bg-primary text-white px-8 py-3 rounded-lg font-semibold hover:bg-secondary/90 transition-colors">
-                Join Our Mission
+                <a href="/contact">Join Our Mission</a>
               </button>
               <button className="bg-primary text-white px-8 py-3 rounded-lg font-semibold hover:bg-secondary/90 transition-colors">
                 Support Our Work
               </button>
             </div>
+            <div className="mt-8">
+              <a
+                href="https://www.facebook.com/share/172gAJq8pX/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block text-primary underline hover:no-underline"
+              >
+                See more photos on Facebook
+              </a>
+            </div>
           </div>
         </div>
+        {/* Lightbox Modal */}
+        {lightboxIndex !== null && (
+          <div
+            className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4"
+            role="dialog"
+            aria-modal="true"
+          >
+            <button
+              type="button"
+              aria-label="Close"
+              onClick={closeLightbox}
+              className="absolute top-4 right-4 text-white bg-white/10 hover:bg-white/20 rounded-full px-3 py-1"
+            >
+              ✕
+            </button>
+
+            <button
+              type="button"
+              aria-label="Previous"
+              onClick={showPrev}
+              className="absolute left-4 md:left-8 text-white bg-white/10 hover:bg-white/20 rounded-full px-3 py-1"
+            >
+              ‹
+            </button>
+
+            <div className="max-w-5xl w-full">
+              <img
+                src={galleryImages[lightboxIndex].src}
+                alt={galleryImages[lightboxIndex].alt}
+                className="w-full h-auto max-h-[80vh] object-contain rounded-lg shadow-2xl"
+              />
+              <div className="text-center text-white mt-4">
+                <h3 className="text-lg font-semibold">{galleryImages[lightboxIndex].title}</h3>
+                <p className="text-white/80 text-sm mt-1">{galleryImages[lightboxIndex].alt}</p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              aria-label="Next"
+              onClick={showNext}
+              className="absolute right-4 md:right-8 text-white bg-white/10 hover:bg-white/20 rounded-full px-3 py-1"
+            >
+              ›
+            </button>
+          </div>
+        )}
       </div>
     </Layout>
   );

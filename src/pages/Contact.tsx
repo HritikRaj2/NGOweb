@@ -23,8 +23,8 @@ const Contact = () => {
             <div className="space-y-6 text-ngo-text text-lg">
               <p>
                 <strong>Address:</strong><br />
-                RUHIVE Social Welfare Foundation<br />
-                123 Harmony Street, New Delhi, India
+                Saaket Colony, Civil Lines-II<br />
+                Distt. Bijnor, Uttar Pradesh, 246701
               </p>
               <p>
                 <strong>Email:</strong><br />
@@ -32,7 +32,7 @@ const Contact = () => {
               </p>
               <p>
                 <strong>Phone:</strong><br />
-                +91 98765 43210
+                +91 9410014973<br/>+91 9650170107
               </p>
               <p>
                 <strong>Working Hours:</strong><br />

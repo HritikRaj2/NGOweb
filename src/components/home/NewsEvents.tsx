@@ -1,5 +1,5 @@
-import { Calendar, Clock, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { ArrowRight, Calendar } from 'lucide-react';
 
 const NewsEvents = () => {
   const newsItems = [
@@ -74,7 +74,7 @@ const NewsEvents = () => {
                 </p>
                 
                 <Button variant="ghost" className="text-ngo-orange hover:text-ngo-orange-light hover:bg-ngo-orange hover:bg-opacity-10 p-0">
-                  Read More
+                  <a href="https://www.facebook.com/share/172gAJq8pX/" target="_blank" rel="noopener noreferrer">Read More</a>
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               </div>

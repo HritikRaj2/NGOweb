@@ -24,13 +24,19 @@ const Footer = () => {
           <div>
             <h4 className="text-lg font-semibold mb-4">Quick Links</h4>
             <ul className="space-y-2">
-              {['About Us', 'Programs', 'Get Involved', 'Gallery', 'Contact'].map((link) => (
-                <li key={link}>
+              {[
+                { label: 'About Us', href: '/about' },
+                { label: 'Programs', href: '/programs' },
+                { label: 'Get Involved', href: '/contact' },
+                { label: 'Gallery', href: '/gallery' },
+                { label: 'Contact', href: '/contact' },
+              ].map((link) => (
+                <li key={link.href}>
                   <a 
-                    href="#" 
+                    href={link.href}
                     className="text-gray-300 hover:text-ngo-orange transition-colors duration-200 text-sm"
                   >
-                    {link}
+                    {link.label}
                   </a>
                 </li>
               ))}
@@ -61,13 +67,13 @@ const Footer = () => {
               <div className="flex items-start space-x-3">
                 <MapPin className="h-4 w-4 text-ngo-orange mt-1 flex-shrink-0" />
                 <p className="text-gray-300 text-sm">
-                  123 Social Welfare Street<br />
-                  Mumbai, Maharashtra 400001
+                  Saaket Colony, Civil Lines-II<br />
+                  Distt. Bijnor, Uttar Pradesh, 246701
                 </p>
               </div>
               <div className="flex items-center space-x-3">
                 <Phone className="h-4 w-4 text-ngo-orange flex-shrink-0" />
-                <p className="text-gray-300 text-sm">+91 98765 43210</p>
+                <p className="text-gray-300 text-sm">+91 9410014973<br/>+91 9650170107</p>
               </div>
               <div className="flex items-center space-x-3">
                 <Mail className="h-4 w-4 text-ngo-orange flex-shrink-0" />
@@ -80,7 +86,9 @@ const Footer = () => {
               {[Facebook, Twitter, Instagram].map((Icon, index) => (
                 <a
                   key={index}
-                  href="#"
+                  href="https://www.facebook.com/share/172gAJq8pX/"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="bg-ngo-orange hover:bg-ngo-orange-light p-2 rounded-full transition-colors duration-200"
                 >
                   <Icon className="h-4 w-4 text-white" />
@@ -97,7 +105,7 @@ const Footer = () => {
               <p>&copy; 2024 RUHIVE Social Welfare Foundation. All rights reserved.</p>
             </div>
             <div className="text-gray-300 text-sm">
-              <p>Reg. No: 80G/2023/NGO | FCRA: FCR-2023-001234 | PAN: ABCDE1234F</p>
+              <p>Reg. No: BIJ/00411/25-26</p>
             </div>
           </div>
         </div>
